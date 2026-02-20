@@ -17,23 +17,23 @@ public class WaveSpawnManagerExam04 : MonoBehaviour
 
     void Update()
     {
-        if (currentWave >= waveConfigurations.Length)
-        {
-            return;
-        }
-
         if (Time.time >= waveEndTime && waveController.IsComplete())
         {
             currentWave++;
-            if (currentWave >= waveConfigurations.Length)
+
+            if (currentWave == waveConfigurations.Length)
             {
-                Debug.Log("All waves completed!");
-            }
-            else
-            {
-                waveController.StartWave(waveConfigurations[currentWave]);
-                waveEndTime = Time.time + waveConfigurations[currentWave].waveInterval;
+                if (!enableWaveCycling)
+                {
+                    currentWave = 0;
+                }
+                else
+                {
+                    Debug.Log("All waves completed!");
+                    return;
+                }
             }
         }
+        
     }
 }
